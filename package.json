@@ -1,0 +1,21 @@
+{
+  "name": "forum-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+ "scripts": {
+  "db:create":  "node db/scripts/create-db.js",
+  "db:migrate": "node db/scripts/migrate.js",
+  "db:seed":    "node db/scripts/seed.js",
+  "db:reset":   "node db/scripts/migrate.js && node db/scripts/seed.js",
+  "db:test":    "node db/scripts/smoke-test.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "pg": "^8.23.1"
+  }
+}
