@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" modified="2025-01-01T00:00:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="forum-er" name="Forum DB ER Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- USERS -->
+        <mxCell id="users" value="users&#10;──────&#10;🔑 id (PK)&#10;username&#10;email&#10;password_hash&#10;🔗 role_id (FK)&#10;avatar_url&#10;created_at" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- ROLES -->
+        <mxCell id="roles" value="roles&#10;──────&#10;🔑 id (PK)&#10;name" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- CATEGORIES -->
+        <mxCell id="categories" value="categories&#10;──────&#10;🔑 id (PK)&#10;name&#10;description&#10;position" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="400" y="260" width="160" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- FORUMS -->
+        <mxCell id="forums" value="forums&#10;──────&#10;🔑 id (PK)&#10;🔗 category_id (FK)&#10;name&#10;description&#10;position" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="80" y="300" width="200" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- TOPICS -->
+        <mxCell id="topics" value="topics&#10;──────&#10;🔑 id (PK)&#10;🔗 forum_id (FK)&#10;🔗 user_id (FK)&#10;title&#10;is_pinned&#10;is_closed&#10;created_at" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- POSTS -->
+        <mxCell id="posts" value="posts&#10;──────&#10;🔑 id (PK)&#10;🔗 topic_id (FK)&#10;🔗 user_id (FK)&#10;🔗 reply_to_post_id (FK)&#10;content&#10;created_at&#10;updated_at" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="400" y="480" width="220" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- TAGS -->
+        <mxCell id="tags" value="tags&#10;──────&#10;🔑 id (PK)&#10;name" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="720" y="80" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- TOPIC_TAGS -->
+        <mxCell id="topic_tags" value="topic_tags&#10;──────&#10;🔑🔗 topic_id (PK,FK)&#10;🔑🔗 tag_id (PK,FK)" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="700" y="260" width="200" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- LIKES -->
+        <mxCell id="likes" value="likes&#10;──────&#10;🔑 id (PK)&#10;🔗 post_id (FK)&#10;🔗 user_id (FK)&#10;created_at" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="160" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ATTACHMENTS -->
+        <mxCell id="attachments" value="attachments&#10;──────&#10;🔑 id (PK)&#10;🔗 post_id (FK)&#10;file_path&#10;mime_type&#10;file_size" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="960" y="460" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- PRIVATE MESSAGES -->
+        <mxCell id="messages" value="private_messages&#10;──────&#10;🔑 id (PK)&#10;🔗 sender_id (FK)&#10;🔗 receiver_id (FK)&#10;subject&#10;content&#10;is_read&#10;created_at" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="960" y="80" width="200" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- СВЯЗИ -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="roles" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="categories" target="forums">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="forums" target="topics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="users" target="topics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="topics" target="posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="users" target="posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="posts" target="likes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="posts" target="attachments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="topics" target="topic_tags">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;endFill=0;endSize=8;startArrow=ERone;startFill=0;strokeColor=#555;" edge="1" parent="1" source="tags" target="topic_tags">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
